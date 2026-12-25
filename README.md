@@ -12,9 +12,16 @@ A mod for **Mario Strikers Charged Football** (Wii, European version) that makes
 - **Mega Strike defence by buttons** instead of pointing: press the button that is shown in time
 - **Four button layouts**, chosen in the pause menu by each player, and prompts that match your controller
 - **Balance options** before a match: number and timing of Mega Strike balls, items, abilities and more
-- **Online** on [your own server](https://github.com/Nintold/strikers-chargedup-server), with lobbies, rankings and tournaments, or Wiimmfi as before
+- **Online** on [your own server](https://github.com/Nintold/strikers-chargedup-server), with lobbies, rankings and tournaments
 - **Fixes and comfort**: Boo glitch, second hit after a player switch, hidden first item, match point alert, faster start and menus, everything unlocked (optional)
 - All new menus in English, German, French, Spanish and Italian
+
+| | |
+| --- | --- |
+| ![Choosing sides with a GameCube controller and a Classic Controller](images/controllers.jpg) | ![Controller map with a layout for each player](images/layouts.jpg) |
+| Each player sees the controller they really use | Layouts and prompts, separate for each player |
+| ![Defending a Mega Strike, buttons are shown on the balls](images/defence.jpg) | ![Balance options before a match](images/balance.jpg) |
+| Mega Strike defence by buttons: the large one is due now, the small one belongs to the next ball | Balance options before a match |
 
 ## Installation
 
@@ -36,7 +43,11 @@ As in the original game, somebody has to be on the first place when the game sta
 
 ## Online
 
-On "Choose a Mii" press the D-pad to choose between Wiimmfi and your own server. Wiimmfi has its own rules and may refuse modified games. Cheat codes (Gecko, Ocarina) work together with the mod offline, servers for this mod refuse them online.
+On "Select a Mii" press the D-pad to choose between Wiimmfi and your own server. Cheat codes (Gecko, Ocarina) work together with the mod offline, servers for this mod refuse them online.
+
+![Choosing the server in the game](images/server.jpg)
+
+> **Wiimmfi: at your own risk.** This mod does not offer explicit compatibility with [Wiimmfi](https://wiimmfi.de/), and Wiimmfi has not approved it. The rules of Wiimmfi apply. It may refuse modified games or ban players who use them.
 
 ## Tested
 
@@ -77,6 +88,8 @@ Mario Strikers Charged Football komplett mit Classic Controller und GameCube-Con
 
 Die ausführliche Anleitung liegt im ZIP.
 
+**Wiimmfi nur auf eigene Gefahr:** Der Mod bietet keine ausdrückliche Kompatibilität mit Wiimmfi und ist dort nicht freigegeben. Es gelten die Regeln von Wiimmfi. Veränderte Spiele können abgewiesen und Spieler gesperrt werden.
+
 ## Credits
 
 - Idea, direction and testing: [Nintold](https://github.com/Nintold)
@@ -89,6 +102,6 @@ Die ausführliche Anleitung liegt im ZIP.
 
 ## License
 
-[MIT license](LICENSE) for our own parts. `third_party/Strikers-Patch` is by quatric and has [its own MIT license](third_party/Strikers-Patch/LICENSE).
+[MIT license](LICENSE) for our own parts. `third_party/Strikers-Patch` is by quatric and has [its own MIT license](third_party/Strikers-Patch/LICENSE). The screenshots show the game, its pictures belong to Nintendo and are not covered by the license.
 
 Unofficial fan project, not connected with Nintendo or Next Level Games. All names of the game belong to their owners.

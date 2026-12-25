@@ -41,8 +41,11 @@ anderen Plätze sind frei wählbar, bis zu vier Spieler, beliebig gemischt.
 
 ONLINE
 Auf "Wähle ein Mii" das Steuerkreuz drücken: WIIMMFI oder EIGENER SERVER.
-Den Server gibt es als eigenes Paket. Bei Wiimmfi gelten deren Regeln, sie
-können veränderte Spiele ausschließen.
+Den Server gibt es als eigenes Paket:
+https://github.com/Nintold/strikers-chargedup-server
+WIIMMFI NUR AUF EIGENE GEFAHR: Dieser Mod bietet keine ausdrückliche Kompatibilität
+mit Wiimmfi und ist dort nicht freigegeben. Es gelten die Regeln von Wiimmfi.
+Veränderte Spiele können abgewiesen und Spieler gesperrt werden.
 Stellt der Server eine Lobby auf Turnier, erscheint dort nach der Anmeldung der
 Turnierbaum. "Bereit" drücken, das Match startet von selbst.
 Eigene Server prüfen, ob Mod und Spiel unverändert sind. Lässt ein Server dich
@@ -80,6 +83,10 @@ share it.
 Cheat codes (Gecko, Ocarina) work together with the mod offline. Online they are
 locked: servers for this mod refuse everyone with active codes (error 20126).
 On such a server the game tells you in words why it does not let you in.
+
+WIIMMFI AT YOUR OWN RISK: this mod does not offer explicit compatibility with
+Wiimmfi, and Wiimmfi has not approved it. The rules of Wiimmfi apply. It may refuse
+modified games or ban players who use them.
 
 As in the original game, somebody has to be on the first place when the game
 starts: GameCube port 1 or the Wii Remote with the first light.
