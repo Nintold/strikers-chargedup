@@ -11,6 +11,7 @@ A mod for **Mario Strikers Charged Football** (Wii, European version) that makes
 - **Classic Controller and GameCube controller** in menus and matches, up to four players, mixed as you like, also with Wii Remotes
 - **Mega Strike defence by buttons** instead of pointing: press the button that is shown in time
 - **Four button layouts**, chosen in the pause menu by each player, and prompts that match your controller
+- **Rumble** for GameCube controllers, each player can switch it off on the controller map
 - **Balance options** before a match: number and timing of Mega Strike balls, items, abilities and more
 - **Online** on [your own server](https://github.com/Nintold/strikers-chargedup-server), with lobbies, rankings and tournaments
 - **Fixes and comfort**: Boo glitch, second hit after a player switch, hidden first item, match point alert, faster start and menus, everything unlocked (optional)

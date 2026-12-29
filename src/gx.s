@@ -469,3 +469,174 @@ h_sort: lis     12, DRAFT_CMP@h
 5:      add     5, 5, 7
         bdnz    3b
         blr
+
+# The HOME menu lies above everything: while it is there our pages are neither drawn nor do they get any buttons. At the very end, so that no
+# hook moves and the check sum of the game's program (Get-Sum.ps1) stays the same
+        .set HOME_MENU, -6920           # (r13): +145 = it is on the screen
+setup_g: lwz    3, HOME_MENU(13)
+        cmpwi   3, 0
+        beq     1f
+        lbz     3, 145(3)
+        cmpwi   3, 0
+        bne     vi_out
+1:      b       setup
+input_g: lwz    12, HOME_MENU(13)
+        cmpwi   12, 0
+        beq     1f
+        lbz     12, 145(12)
+        cmpwi   12, 0
+        bnelr
+1:      b       input
+# the buttons belong to our page: the game gets none of them but HOME. r30 = record, r0 stays 0
+keep_home: lhz  3, 0(30)
+        rlwinm  3, 3, 0, 16, 16
+        sth     3, 0(30)
+        blr
+# the same for what the game has made of it, r3 = its channel: buttons, held, new. r0 stays 0
+keep_two: lhz   4, 0(3)
+        rlwinm  4, 4, 0, 16, 16
+        sth     4, 0(3)
+        lwz     4, 0x34(3)
+        rlwinm  4, 4, 0, 16, 16
+        stw     4, 0x34(3)
+        lwz     4, 0x38(3)
+        rlwinm  4, 4, 0, 16, 16
+        stw     4, 0x38(3)
+        blr
+
+# ---- vibration of GameCube pads: line on the controller map (page_in and input in menu.s jump here, so that nothing before moves), kept as the
+# second byte of s_on in the file, a bit for each player who has it switched off. pad.s takes it from RUM_OFF
+        .set RUM_OFF, 0x80005C50
+# what is done every frame with the first controller there is: set_tick, then ours
+set_tk2: mflr   0
+        stwu    1, -0x10(1)
+        stw     0, 0x14(1)
+        stw     31, 8(1)
+        bl      set_tick
+        lis     31, srv@ha
+        addi    31, 31, srv@l
+        lbz     0, s_got-srv(31)
+        cmpwi   0, 0
+        beq     8f
+        lis     5, rum_sav@ha
+        lbz     6, rum_sav@l(5)
+        cmpwi   6, 255
+        bne     2f
+        lis     4, SRV_BUF@ha           # just read, or there is none
+        addi    4, 4, SRV_BUF@l
+        lwz     0, 0(4)
+        lwz     3, s_id-srv(31)
+        li      6, 0
+        cmpw    0, 3
+        bne     1f
+        lbz     6, s_on+1-srv(4)
+        clrlwi  6, 6, 28
+1:      stb     6, s_on+1-srv(31)
+        stb     6, rum_sav@l(5)
+        b       8f
+2:      lbz     7, s_on+1-srv(31)
+        cmpw    7, 6
+        beq     8f
+        lbz     0, s_ovl-srv(31)        # changed: written when the page is closed
+        cmpwi   0, 0
+        bne     8f
+        lis     3, IG_SCREENS@ha
+        addi    3, 3, IG_SCREENS@l
+        bl      top
+        cmpwi   3, S_CTRLMAP
+        beq     8f
+        lbz     7, s_on+1-srv(31)
+        lis     5, rum_sav@ha
+        stb     7, rum_sav@l(5)
+        bl      srv_save
+8:      lbz     7, s_on+1-srv(31)
+        lwz     3, HOME_MENU(13)        # nothing shakes under the HOME menu
+        cmpwi   3, 0
+        beq     1f
+        lbz     0, 145(3)
+        cmpwi   0, 0
+        beq     1f
+        li      7, 15
+1:      lis     5, RUM_OFF@ha
+        stb     7, RUM_OFF@l(5)
+        lwz     31, 8(1)
+        lwz     0, 0x14(1)
+        mtlr    0
+        addi    1, 1, 0x10
+        blr
+# r3 = 1 up, 2 down, r4 = line 0..2 -> r4
+rnext:  addi    4, 4, 1
+        andi.   0, 3, 1
+        beq     1f
+        addi    4, 4, -2
+1:      cmpwi   4, 0
+        bge     1f
+        li      4, 2
+1:      cmpwi   4, 3
+        bltlr
+        li      4, 0
+        blr
+# left, right in line 2 of player r29 (r5 = state + player)
+rsel:   lbz     0, row-state(5)
+        cmpwi   0, 2
+        beq     1f
+        b       rsel_b                  # too far for a branch with a condition
+1:
+        lbz     4, kind-state(5)
+        cmpwi   4, 0
+        beq     1f
+        lis     6, (s_on+1)@ha
+        li      3, 1
+        slw     3, 3, 29
+        lbz     4, (s_on+1)@l(6)
+        xor     4, 4, 3
+        stb     4, (s_on+1)@l(6)
+1:      b       inp8
+# r5 = names of the lines, r0 = r28 * 4 -> r5 = name of line r28, 3 is ours
+rname:  cmpwi   28, 3
+        beq     2f
+        blt     1f
+        addic   0, 0, -4
+1:      lwzx    5, 5, 0
+        blr
+2:      lwz     0, langoff-state(30)
+        li      5, TEXTS
+        divwu   0, 0, 5
+        slwi    0, 0, 2
+        lis     5, rum_names@ha
+        addi    5, 5, rum_names@l
+        lwzx    5, 5, 0
+        blr
+# r5 + r0 * 4 -> r5 = where the text for the pictures stands, in line 3 for on or off of player r27
+rval:   slwi    0, 0, 2
+        add     5, 5, 0
+        cmpwi   28, 3
+        bnelr
+        lis     5, (s_on+1)@ha
+        lbz     5, (s_on+1)@l(5)
+        srw     5, 5, 27
+        not     5, 5
+1:      clrlwi  5, 5, 31                # 1 on
+        lwz     0, langoff-state(30)
+        li      8, TEXTS
+        divwu   0, 0, 8
+        slwi    0, 0, 1
+        add     5, 5, 0
+        slwi    5, 5, 2
+        lis     8, rum_vals@ha
+        addi    8, 8, rum_vals@l
+        add     5, 5, 8
+        blr
+# the same for a Wii Remote: there the setting of the console counts
+rrem:   add     5, 5, 0
+        cmpwi   28, 3
+        bnelr
+        lwz     5, -2024(13)
+        neg     0, 5
+        or      5, 0, 5
+        srwi    5, 5, 31
+        b       1b
+rum_sav: .byte  255                     # as in the file, 255 not read yet
+        .balign 4
+        .include "menu_data2.s"
+        .balign 4

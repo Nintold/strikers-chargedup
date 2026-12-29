@@ -3,7 +3,7 @@
 #   .\Build.ps1 -Dol main.dol -Binutils C:\binutils
 # Of the game only the program "main.dol" is read, to check the places the mod changes. It stays in "original", which is not uploaded.
 # -Binutils: folder with powerpc-eabi-as.exe and the others, from https://github.com/encounter/gc-wii-binutils/releases
-param([string]$Game, [string]$Wit = 'wit.exe', [string]$Dol, [Parameter(Mandatory = $true)][string]$Binutils, [string]$Version = '1.0.0')
+param([string]$Game, [string]$Wit = 'wit.exe', [string]$Dol, [Parameter(Mandatory = $true)][string]$Binutils, [string]$Version = '1.0.1')
 $ErrorActionPreference = 'Stop'; $r = $PSScriptRoot; $o = "$r\original\DATA\sys"
 if (-not (Test-Path "$Binutils\powerpc-eabi-as.exe")) { throw "powerpc-eabi-as.exe is not in $Binutils" }
 if ((Resolve-Path $Binutils).Path -ne "$r\binutils") { New-Item -ItemType Directory -Force "$r\binutils" | Out-Null; Copy-Item "$Binutils\powerpc-eabi-*" "$r\binutils\" }

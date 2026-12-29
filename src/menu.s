@@ -139,7 +139,7 @@ h_read: stwu    1, -0x30(1)
         lhz     0, 0(5)
         sth     0, prev-state(5)
         sth     28, 0(5)
-        bl      input
+        bl      input_g
         add     5, 31, 29
         lbz     0, mine-state(5)
         lbz     4, swallow-state(5)
@@ -148,7 +148,7 @@ h_read: stwu    1, -0x30(1)
         or.     0, 0, 4
         beq     2f
         li      0, 0                    # the menu has the buttons
-        sth     0, 0(30)
+        bl      keep_home
         addi    4, 30, 0x28
         li      3, 6
         mtctr   3
@@ -213,7 +213,7 @@ r_rem:  add     5, 31, 29
         lhz     0, 0(5)
         sth     0, prev-state(5)
         sth     28, 0(5)
-        bl      input
+        bl      input_g
         add     5, 31, 29
         lbz     0, mine-state(5)
         lbz     4, swallow-state(5)
@@ -222,7 +222,7 @@ r_rem:  add     5, 31, 29
         or.     0, 0, 4
         beq     9f
         li      0, 0
-        sth     0, 0(30)
+        bl      keep_home
 9:      lwz     3, LEADER(13)           # the game only looks at one controller for that: it gets the R and L of all
         cmpw    3, 29
         bne     1f
@@ -303,10 +303,10 @@ h_chan: stwu    1, -0x20(1)
         beq     1f
         li      0, 0
         lwz     3, 8(1)
-        sth     0, 0(3)
+        bl      keep_two                # gx.s; two nops, so that nothing moves
         sth     0, 0x2A(3)
-        stw     0, 0x34(3)
-        stw     0, 0x38(3)
+        nop
+        nop
         stw     0, 0x3C(3)
 1:      lbz     6, closing-state(5)
         cmpwi   6, 0
@@ -368,7 +368,7 @@ h_chan: stwu    1, -0x20(1)
         bl      srv_tick
         bl      sum_tick
 1:
-        bl      set_tick
+        bl      set_tk2                 # gx.s
         bl      apply
         lwz     0, 0x24(1)
         mtlr    0
@@ -634,16 +634,15 @@ input:  mflr    0
         lha     8, hxy-state(5)
         lha     9, hxy+2-state(5)
         addi    9, 9, -73
-        cmplwi  9, 78
+        cmplwi  9, 96
         bge     8f
-        li      11, -1                  # line under the hand; the number works for the chosen one
-        cmpwi   9, 26
-        blt     1f
-        li      11, 0
-        cmpwi   9, 52
-        blt     1f
-        li      11, 1
-1:
+        li      11, 24                  # line under the hand; the number (-1) works for the chosen one
+        divwu   11, 9, 11
+        addi    11, 11, -1
+        nop                             # nothing may move (gx.s)
+        nop
+        nop
+        nop
         li      9, 0                    # columns, columns left of ours
         li      10, 0
         li      6, 0
@@ -689,12 +688,13 @@ input:  mflr    0
         andi.   0, 3, 3                 # up, down: the other line
         beq     1f
         lbz     4, row-state(5)
-        xori    4, 4, 1
+        bl      rnext                   # gx.s
         stb     4, row-state(5)
-        b       8f
+inp8:   b       8f
 1:      andi.   0, 3, 12
         beq     8f
-        lbz     0, row-state(5)
+        b       rsel                    # gx.s: line 2, vibration; else r0 = line
+rsel_b:
         addi    5, 5, preset-state
         cmpwi   0, 0
         beq     1f
@@ -1304,7 +1304,7 @@ h_vi:   stwu    1, -0xA0(1)
 vi_xfb: oris    31, 31, 0xC000
 h_draw: lis     30, state@ha
         addi    30, 30, state@l
-        bl      setup
+        bl      setup_g
         lis     3, IG_SCREENS@ha
         addi    3, 3, IG_SCREENS@l
         bl      top
@@ -1846,21 +1846,21 @@ page_in: li     24, 0                   # number of columns
         li      3, 60
         mr      4, 29
         li      5, 520
-        li      6, 24
+        li      6, 22
         lis     7, BACK@h
         ori     7, 7, BACK@l
         bl      rect
         li      3, 70
-        addi    4, 29, 2
+        addi    4, 29, 1
         colour  5, act_names
         lwz     0, langoff-state(30)
         add     5, 5, 0
         slwi    0, 28, 2
-        lwzx    5, 5, 0
+        bl      rname                   # gx.s
         lut     6, lut_n
         bl      text
         addi    28, 28, 1
-        cmpwi   28, 11
+        cmpwi   28, 12
         blt     1b
         li      0, CW
         divwu   25, 0, 24
@@ -1890,7 +1890,7 @@ page_in: li     24, 0                   # number of columns
         mr      3, 26
         mr      4, 29
         addi    5, 25, -4
-        li      6, 24
+        li      6, 22
         colour  7, hand_cols
         slwi    0, 27, 2
         lwzx    7, 7, 0
@@ -1928,7 +1928,7 @@ page_in: li     24, 0                   # number of columns
 5:      mr      3, 26
         mr      4, 29
         addi    5, 25, -4
-        li      6, 24
+        li      6, 22
         bl      rect
         cmpwi   28, 1
         bne     5f
@@ -1945,15 +1945,15 @@ page_in: li     24, 0                   # number of columns
         bne     7f
         colour  5, pointer_key
         lwz     0, langoff-state(30)
-        add     5, 5, 0
+        bl      rrem                    # gx.s
         b       6f
 7:      colour  5, face_names
         lwz     0, langoff-state(30)
         add     5, 5, 0
         add     8, 30, 27
         lbz     0, face-state(8)
-        slwi    0, 0, 2
-        add     5, 5, 0
+        bl      rval                    # gx.s
+        nop
 6:      lwz     5, 0(5)
         mr      6, 19
         bl      cell
@@ -1963,16 +1963,16 @@ page_in: li     24, 0                   # number of columns
         bge     5f
         bl      arrows
 5:      addi    28, 28, 1
-        cmpwi   28, 3
+        cmpwi   28, 4
         blt     4b
-        li      28, 3                   # buttons
+        li      28, 4                   # buttons
 2:      bl      rowy
         lwz     5, 0(21)
         addi    21, 21, 4
         lut     6, lut_v
         bl      cell
         addi    28, 28, 1
-        cmpwi   28, 11
+        cmpwi   28, 12
         blt     2b
         add     26, 26, 25
 8:      addi    27, 27, 1
@@ -1996,22 +1996,22 @@ page_mii: mflr  0
 # r19 = colours: arrows at both ends of the column in line r29
 arrows: mflr    18
         addi    3, 26, 2
-        addi    4, 29, 2
+        addi    4, 29, 1
         colour  5, s_left
         mr      6, 19
         bl      text
         add     3, 26, 25
         addi    3, 3, -20
-        addi    4, 29, 2
+        addi    4, 29, 1
         colour  5, s_right
         mr      6, 19
         bl      text
         mtlr    18
         blr
 # r28 = row -> r29 = its top; a gap below the settings
-rowy:   mulli   29, 28, 26
+rowy:   mulli   29, 28, 24
         addi    29, 29, 73
-        cmpwi   28, 3
+        cmpwi   28, 4
         bltlr
         add     29, 29, 28
         blr
@@ -2019,7 +2019,7 @@ rowy:   mulli   29, 28, 26
 cell:   addi    3, 25, -4
         srwi    3, 3, 1
         add     3, 3, 26
-        addi    4, 29, 2
+        addi    4, 29, 1
         b       textc
 
 # where the file of the controller map is named: ours if a Classic Controller or GameCube pad is there. r3, r5 stay

@@ -1,6 +1,6 @@
 ﻿# Makes the package for publishing from work\patched: a Riivolution patch with only our own things, then checks it against the game.
 # -Out folder. The program of the original game is only read here to see where ours differs; no byte of it goes into the package
-param([string]$Out=(Join-Path (Split-Path -Parent $PSScriptRoot) 'out'),[string]$Version='1.0.0')
+param([string]$Out=(Join-Path (Split-Path -Parent $PSScriptRoot) 'out'),[string]$Version='1.0.1')
 $ErrorActionPreference='Stop'; $w=(Split-Path -Parent $PSScriptRoot); $L1=[Text.Encoding]::GetEncoding(28591)
 [byte[]]$o=[IO.File]::ReadAllBytes("$w\original\DATA\sys\main.dol"); [byte[]]$p=[IO.File]::ReadAllBytes("$w\patched\DATA\sys\main.dol")
 function U($b,[long]$i){ [long]$b[$i]*16777216+[long]$b[$i+1]*65536+[long]$b[$i+2]*256+$b[$i+3] }

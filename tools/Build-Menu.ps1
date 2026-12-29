@@ -74,7 +74,7 @@ Out-List 'srv_tx' $st; Set-Alias2 's_tw' (Get-Str 'WIIMMFI')
 $ct = @(foreach ($g in 0..4) { $c = @(Get-Text 'cup' $g 500); if ($c.Count -ne 12) { throw 'texts: cup' }; foreach ($k in 9, 10) { [void](Get-Str ($tx['cup'][$k][$g + 1]) 160) }; $c }); if ($bad) { throw ($bad -join "`n") }   # tournament (src\cup.s)
 Out-List 'cup_tx' $ct; Out-S '        .set    CUPS, 12'
 Out-S ('abc_gl: .byte   ' + ((32..90 | ForEach-Object { if ([string][char]$_ -cmatch '[- .0-9A-Z]') { Get-GlyphIndex ([char]$_) } else { 0 } }) -join ', '))
-Set-Alias2 's_ver' (Get-Str 'V1.0.0')   # on the title; the version is also set in Build.ps1
+Set-Alias2 's_ver' (Get-Str 'V1.0.1')   # on the title; the version is also set in Build.ps1
 Set-Alias2 's_left' (Get-Str '<'); Set-Alias2 's_right' (Get-Str '>')
 
 # ---- values: pointer to the ini object (0 = fixed address), offset or address, row, five values --------------
@@ -156,6 +156,10 @@ foreach ($k in @('T_IC', 'global/pad_c'), @('T_IG', 'global/pad_g'), @('AWAYG', 
 foreach ($n in 0..3) { Out-S "        .set    T_HC$n, $(Get-NameHash "global/pad_c$n")`n        .set    T_HG$n, $(Get-NameHash "global/pad_g$n")`n        .set    CUR$n, $(Get-NameHash "cursor$($n)_holding")" }
 Out-S "        .set    T_UP, $(Get-NameHash 'global/up_logo')"
 [IO.File]::WriteAllText("$obj\menu_data.s", $sb.ToString())
+# texts that came later: at the end of gx.s, so that nothing before moves (check sum). They may only use letters that are there already
+$gn = $glyph.Count; [void]$strings.Clear(); $bad = @(); $vn = @(0..4 | ForEach-Object { Get-Text 'rumble' $_ 146 }); $vv = @(0..4 | ForEach-Object { Get-Text 'onoff' $_ 89 }); if ($bad) { throw ($bad -join "`n") }
+if ($glyph.Count -ne $gn) { throw 'rumble: new letters' }
+[IO.File]::WriteAllText("$obj\menu_data2.s", "rum_names: .long   $($vn -join ', ')`nrum_vals: .long   $($vv -join ', ')`n" + $strings.ToString())
 
 # ---- board of the controller map: a file of our own with one picture for each language, read instead of the game's when it is shown ----
 $resOut = "$Root\patched\DATA\files\Art\fe\ctrlmod.res"; $newer = ('src\PadPics.cs', 'src\ModFont.cs', 'src\texts.txt' | ForEach-Object { (Get-Item "$Root\$_").LastWriteTime } | Measure-Object -Maximum).Maximum

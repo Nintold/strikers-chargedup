@@ -1,4 +1,4 @@
-﻿Strikers Chargedup 1.0.0
+﻿Strikers Chargedup 1.0.1
 ========================
 Mario Strikers Charged Football (europäische Version, R4QP01) mit Classic
 Controller und GameCube-Controller spielen. Dazu Tastenbelegungen, Balance-
@@ -37,6 +37,8 @@ CONTROLLER
 Wie im Original muss beim Start des Spiels jemand auf dem ersten Platz sein:
 GameCube-Anschluss 1 oder die Wii-Fernbedienung mit der ersten Leuchte. Alle
 anderen Plätze sind frei wählbar, bis zu vier Spieler, beliebig gemischt.
+Vibration: GameCube-Controller mit Motor vibrieren im Match. Jeder Spieler kann das
+auf der Seite Tastenbelegung ausschalten (Pausemenü oder X auf "Wähle ein Mii").
 
 
 ONLINE
@@ -90,6 +92,8 @@ modified games or ban players who use them.
 
 As in the original game, somebody has to be on the first place when the game
 starts: GameCube port 1 or the Wii Remote with the first light.
+Rumble: GameCube controllers with a motor shake during a match. Each player can
+switch it off on the controller map (pause menu, or X on "Select a Mii").
 
 Wii with Riivolution and disc (not tested yet): copy the folders "riivolution"
 and "chargedup" to the SD card.
